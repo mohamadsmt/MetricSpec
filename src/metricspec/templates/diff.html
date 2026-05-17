@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Metric diff{% endblock %}
+{% block body %}
+  <header class="page-head">
+    <div>
+      <h1>Metric diff</h1>
+      <div class="muted">Current YAML compared with local MetricSpec snapshots.</div>
+    </div>
+  </header>
+  {% for diff in diffs %}
+    <section class="panel">
+      <div class="panel-header">
+        <h2><code>{{ diff.metric_id }}</code></h2>
+        <span class="status {{ 'warning' if diff.has_changes else 'healthy' }}">{{ 'changed' if diff.has_changes else 'unchanged' }}</span>
+      </div>
+      <div class="panel-body">
+        <pre>{{ diff.unified_diff }}</pre>
+      </div>
+    </section>
+  {% endfor %}
+{% endblock %}

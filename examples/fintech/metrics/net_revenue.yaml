@@ -1,0 +1,26 @@
+id: net_revenue
+name: Net Revenue
+owner: finance
+description: >
+  Gross revenue after refunds and processing fees. This definition is intended
+  for founder, finance, and board reporting.
+entity: company
+grain: daily
+criticality: board
+source:
+  type: csv
+  path: data/transactions_daily.csv
+  timestamp_field: date
+calculation:
+  mode: aggregate
+  aggregate: sum
+  formula: gross_revenue - refunds - processing_fees
+quality_checks:
+  - type: freshness
+    max_age_hours: 72
+  - type: min_rows
+    min_count: 3
+target:
+  value: 500000
+  direction: increase
+revisit_on: 2026-07-01

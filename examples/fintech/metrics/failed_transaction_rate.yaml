@@ -1,0 +1,24 @@
+id: failed_transaction_rate
+name: Failed Transaction Rate
+owner: data
+description: >
+  Percentage of attempted transactions that failed before settlement.
+entity: transaction
+grain: daily
+criticality: high
+source:
+  type: csv
+  path: data/transactions_daily.csv
+  timestamp_field: date
+calculation:
+  numerator: failed_transactions
+  denominator: total_transactions
+  formula: numerator / denominator
+quality_checks:
+  - type: freshness
+    max_age_hours: 72
+  - type: denominator_not_zero
+target:
+  value: 0.03
+  direction: decrease
+revisit_on: 2026-07-01

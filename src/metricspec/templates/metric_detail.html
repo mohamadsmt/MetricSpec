@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% from "partials.html" import status_badge, issue_list %}
+{% block title %}{{ metric.name }}{% endblock %}
+{% block body %}
+  <header class="page-head">
+    <div>
+      <h1 class="content-text" dir="auto">{{ metric.name }}</h1>
+      <div class="muted"><code>{{ metric.metric_id }}</code></div>
+    </div>
+    <div class="actions">
+      {{ status_badge(metric.status) }}
+      <a class="button secondary" href="/metrics/{{ metric.metric_id }}/edit">Edit YAML</a>
+    </div>
+  </header>
+  <section class="panel">
+    <div class="panel-header"><h2>Definition</h2></div>
+    <div class="panel-body">
+      <p class="content-text" dir="auto">{{ metric.description }}</p>
+      <p class="muted">Entity: <code>{{ metric.entity }}</code> | Grain: <code>{{ metric.grain }}</code> | Owner: <span class="content-text" dir="auto">{{ metric.owner or "Unowned" }}</span></p>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-header"><h2>Quality issues</h2></div>
+    <div class="panel-body">{{ issue_list(metric.issues) }}</div>
+  </section>
+  <section class="panel">
+    <div class="panel-header"><h2>Current value</h2></div>
+    <div class="panel-body">{% if metric.value is not none %}{{ "%.6g"|format(metric.value) }}{% else %}Not available{% endif %}</div>
+  </section>
+  <section class="panel">
+    <div class="panel-header"><h2>Source preview</h2></div>
+    <div class="panel-body">
+      {% if metric.source_metadata %}
+        <p class="muted">Rows: {{ metric.source_metadata.row_count }} | Columns: {{ metric.source_metadata.columns|join(", ") }}</p>
+      {% endif %}
+      {% if metric.source_preview %}
+        <table>
+          <thead>
+            <tr>
+              {% for column in metric.source_preview[0].keys() %}
+                <th>{{ column }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in metric.source_preview %}
+              <tr>
+                {% for value in row.values() %}
+                  <td><span class="content-text" dir="auto">{{ value }}</span></td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty">No source preview available.</div>
+      {% endif %}
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-header"><h2>Value history</h2></div>
+    <div class="panel-body">
+      {% if history %}
+        <table>
+          <thead><tr><th>Run</th><th>Created</th><th>Status</th><th>Value</th></tr></thead>
+          <tbody>
+            {% for row in history %}
+              <tr>
+                <td><code>{{ row["run_id"] }}</code></td>
+                <td>{{ row["created_at"] }}</td>
+                <td>{{ row["status"] }}</td>
+                <td>{% if row["value"] is not none %}{{ "%.6g"|format(row["value"]) }}{% else %}-{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty">No saved history for this metric yet.</div>
+      {% endif %}
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-header"><h2>YAML source</h2></div>
+    <div class="panel-body">
+      <pre class="content-text" dir="auto">{{ metric.raw_yaml or "" }}</pre>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}MetricSpec history{% endblock %}
+{% block body %}
+  <header class="page-head">
+    <div>
+      <h1>Run history</h1>
+      <div class="muted">Persisted local checks from the project state database.</div>
+    </div>
+  </header>
+  <section class="panel">
+    <div class="panel-body">
+      {% if runs %}
+        <table>
+          <thead><tr><th>Run</th><th>Created</th><th>Health</th><th>Debt</th><th>Issue counts</th></tr></thead>
+          <tbody>
+            {% for run in runs %}
+              <tr>
+                <td><code>{{ run["id"] }}</code></td>
+                <td>{{ run["created_at"] }}</td>
+                <td>{{ run["health_score"] }}/100</td>
+                <td>{{ run["debt_score"] }}/100</td>
+                <td><code>{{ run["issue_counts_json"] or "{}" }}</code></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty">No saved checks yet. Run checks from the sidebar.</div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

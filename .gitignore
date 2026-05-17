@@ -1,0 +1,19 @@
+.DS_Store
+.codex/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# MetricSpec local project state and generated artifacts.
+.metricspec/
+**/.metricspec/
+metricspec-export/
+sample-metricspec/

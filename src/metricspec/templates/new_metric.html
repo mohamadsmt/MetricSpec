@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit metric" if existing_id else "New metric" }}{% endblock %}
+{% block body %}
+  <header class="page-head">
+    <div>
+      <h1>{{ "Edit metric" if existing_id else "New metric" }}</h1>
+      <div class="muted">Save YAML into the local metric registry.</div>
+    </div>
+  </header>
+  {% if message %}
+    <section class="panel"><div class="panel-body">{{ message }}</div></section>
+  {% endif %}
+  <form class="panel" method="post">
+    <div class="panel-body form-grid">
+      <label>
+        Metric ID
+        <input name="metric_id" value="{{ metric_id }}" required {% if existing_id %}readonly{% endif %}>
+      </label>
+      <label>
+        YAML
+        <textarea name="yaml_text" dir="auto" class="content-text" required>{{ yaml_text }}</textarea>
+      </label>
+      <div class="actions">
+        <button type="submit" name="action" value="preview" class="secondary">Preview</button>
+        <button type="submit" name="action" value="save">Save</button>
+      </div>
+    </div>
+  </form>
+  {% if preview %}
+    <section class="panel">
+      <div class="panel-header"><h2>Preview</h2></div>
+      <div class="panel-body">
+        {% if preview.valid %}
+          <p>Valid metric: <strong class="content-text" dir="auto">{{ preview.name }}</strong></p>
+        {% else %}
+          {% if preview.errors %}
+            <ul class="issue-list">
+              {% for error in preview.errors %}
+                <li><strong>{{ error.field }}</strong>: {{ error.message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          <pre>{{ preview.error }}</pre>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

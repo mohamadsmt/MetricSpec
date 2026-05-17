@@ -1,0 +1,31 @@
+id: merchant_retention_30d
+name: Merchant Retention 30d
+owner: product
+description: >
+  Share of newly active merchants who are still active after 30 days.
+entity: merchant
+grain: daily
+criticality: high
+source:
+  type: csv
+  path: data/merchants_daily.csv
+  timestamp_field: date
+calculation:
+  numerator: retained_merchants_30d
+  denominator: new_merchants
+  formula: numerator / denominator
+quality_checks:
+  - type: freshness
+    max_age_hours: 72
+  - type: denominator_not_zero
+  - type: unique_key
+    field: date
+  - type: null_rate
+    field: merchant_type
+    max_percent: 10
+segments:
+  - merchant_type
+target:
+  value: 0.76
+  direction: increase
+revisit_on: 2026-07-01

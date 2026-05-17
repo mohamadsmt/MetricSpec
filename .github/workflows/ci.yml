@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync dependencies
+        run: uv sync --extra dev
+      - name: Run tests
+        run: uv run pytest
+      - name: Run lint
+        run: uv run ruff check .
+      - name: Build package
+        run: uv build
+      - name: Smoke test example
+        run: |
+          uv run metricspec doctor --metrics-dir examples/fintech/metrics
+          uv run metricspec check --metrics-dir examples/fintech/metrics
+          uv run metricspec history --metrics-dir examples/fintech/metrics
+          uv run metricspec export --metrics-dir examples/fintech/metrics --format html --out dist/metricspec

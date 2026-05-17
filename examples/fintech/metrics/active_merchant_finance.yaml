@@ -1,0 +1,23 @@
+id: active_merchant_finance
+name: Active Merchant Finance
+owner: finance
+description: Merchant with at least one settled transaction in the last 30 days.
+entity: merchant
+grain: daily
+criticality: high
+source:
+  type: csv
+  path: data/merchants_daily.csv
+  timestamp_field: date
+calculation:
+  numerator: settled_active_merchants
+  denominator: total_merchants
+  formula: numerator / denominator
+quality_checks:
+  - type: freshness
+    max_age_hours: 72
+  - type: denominator_not_zero
+target:
+  value: 0.45
+  direction: increase
+revisit_on: 2026-07-01

@@ -1,0 +1,25 @@
+id: complaint_rate
+name: Complaint Rate
+owner: support
+description: >
+  نرخ شکایت کاربران نسبت به کاربران جدید همان روز. This mixed Persian and
+  English description is included to verify RTL-safe rendering.
+entity: user
+grain: daily
+criticality: medium
+source:
+  type: csv
+  path: data/users_daily.csv
+  timestamp_field: date
+calculation:
+  numerator: complaint_count
+  denominator: new_users
+  formula: numerator / denominator
+quality_checks:
+  - type: freshness
+    max_age_hours: 72
+  - type: denominator_not_zero
+target:
+  value: 0.01
+  direction: decrease
+revisit_on: 2026-07-01

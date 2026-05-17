@@ -1,0 +1,23 @@
+id: active_merchant_growth
+name: Active Merchant Growth
+owner: growth
+description: Merchant with a login or transaction event in the last 30 days.
+entity: merchant
+grain: daily
+criticality: medium
+source:
+  type: csv
+  path: data/merchants_daily.csv
+  timestamp_field: date
+calculation:
+  numerator: login_or_transaction_merchants
+  denominator: total_merchants
+  formula: numerator / denominator
+quality_checks:
+  - type: freshness
+    max_age_hours: 72
+  - type: denominator_not_zero
+target:
+  value: 0.52
+  direction: increase
+revisit_on: 2026-07-01

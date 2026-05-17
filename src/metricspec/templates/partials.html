@@ -1,0 +1,20 @@
+{% macro status_badge(status) -%}
+  <span class="status {{ status.value }}">{{ status.value }}</span>
+{%- endmacro %}
+
+{% macro issue_list(issues) -%}
+  {% if issues %}
+    <ul class="issue-list">
+      {% for issue in issues %}
+        <li>
+          <strong>{{ issue.severity.value }}</strong> <code>{{ issue.code }}</code>: {{ issue.message }}
+          {% if issue.affected_field %}<div class="muted">Field: <code>{{ issue.affected_field }}</code></div>{% endif %}
+          {% if issue.sample_rows %}<div class="muted">Sample rows: {{ issue.sample_rows|join(", ") }}</div>{% endif %}
+          {% if issue.remediation %}<div>{{ issue.remediation }}</div>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty">No issues detected.</div>
+  {% endif %}
+{%- endmacro %}

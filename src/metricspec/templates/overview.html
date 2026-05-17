@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% from "partials.html" import status_badge, issue_list %}
+{% block title %}MetricSpec overview{% endblock %}
+{% block body %}
+  <header class="page-head">
+    <div>
+      <h1>Metric health overview</h1>
+      <div class="muted">Run {{ result.run_id }} from {{ result.created_at.isoformat() }}</div>
+    </div>
+    <div class="actions">
+      <a class="button secondary" href="/brief">Open brief</a>
+      <a class="button secondary" href="/metrics">Open catalog</a>
+      <a class="button secondary" href="/catalog/download">Download catalog</a>
+    </div>
+  </header>
+
+  <section class="metrics-grid">
+    <div class="stat"><div class="label">Health score</div><div class="value">{{ result.health_score }}/100</div></div>
+    <div class="stat"><div class="label">Metric Debt Score</div><div class="value">{{ result.debt_score.score }}/100</div></div>
+    <div class="stat"><div class="label">Passed</div><div class="value">{{ result.passed_count }}</div></div>
+    <div class="stat"><div class="label">Needs review</div><div class="value">{{ result.warning_count + result.unhealthy_count }}</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header"><h2>Recommended review</h2></div>
+    <div class="panel-body">
+      {% if recommended %}
+        <table>
+          <thead><tr><th>Metric</th><th>Status</th><th>Owner</th><th>Issues</th></tr></thead>
+          <tbody>
+            {% for metric in recommended %}
+              <tr>
+                <td><a href="/metrics/{{ metric.metric_id }}"><span class="content-text" dir="auto">{{ metric.name }}</span></a><br><code>{{ metric.metric_id }}</code></td>
+                <td>{{ status_badge(metric.status) }}</td>
+                <td>{{ metric.owner or "Unowned" }}</td>
+                <td>{{ metric.issues|length }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty">No metrics need review.</div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header"><h2>Metric debt</h2></div>
+    <div class="panel-body">
+      {% if result.debt_score.problems %}
+        <ul class="issue-list">
+          {% for problem in result.debt_score.problems %}
+            <li>{{ problem }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="empty">No metric debt problems detected.</div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header"><h2>Recent runs</h2><a href="/history">View all</a></div>
+    <div class="panel-body">
+      {% if runs %}
+        <table>
+          <thead><tr><th>Run</th><th>Created</th><th>Health</th><th>Debt</th></tr></thead>
+          <tbody>
+            {% for run in runs %}
+              <tr>
+                <td><code>{{ run["id"] }}</code></td>
+                <td>{{ run["created_at"] }}</td>
+                <td>{{ run["health_score"] }}/100</td>
+                <td>{{ run["debt_score"] }}/100</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty">No persisted runs yet. Use Run checks to save one.</div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MetricSpec catalog</title>
+    <style>{{ inline_css() }}</style>
+  </head>
+  <body>
+    <main class="main">
+      <header class="page-head">
+        <div>
+          <h1>Metric catalog</h1>
+          <div class="muted">Generated from {{ result.metrics_dir }}</div>
+        </div>
+        <div class="actions">
+          <span class="status healthy">Health {{ result.health_score }}/100</span>
+          <span class="status warning">Debt {{ result.debt_score.score }}/100</span>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header"><h2>Metrics</h2></div>
+        <div class="panel-body">
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Owner</th><th>Entity</th><th>Status</th><th>Value</th><th>Issues</th></tr></thead>
+            <tbody>
+              {% for metric in result.metrics %}
+                <tr id="{{ metric.metric_id }}">
+                  <td><code>{{ metric.metric_id }}</code></td>
+                  <td>
+                    <span class="content-text" dir="auto">{{ metric.name }}</span>
+                    <div class="muted content-text" dir="auto">{{ metric.description }}</div>
+                  </td>
+                  <td><span class="content-text" dir="auto">{{ metric.owner or "Unowned" }}</span></td>
+                  <td>{{ metric.entity }} / {{ metric.grain }}</td>
+                  <td><span class="status {{ metric.status.value }}">{{ metric.status.value }}</span></td>
+                  <td>{% if metric.value is not none %}{{ "%.4g"|format(metric.value) }}{% else %}-{% endif %}</td>
+                  <td>
+                    {% if metric.issues %}
+                      {% for issue in metric.issues %}
+                        <div><strong>{{ issue.severity.value }}</strong> <code>{{ issue.code }}</code>: {{ issue.message }}</div>
+                      {% endfor %}
+                    {% else %}
+                      No issues
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+id: activation_rate
+name: Activation Rate
+owner: product
+description: >
+  Percentage of new users who complete their first successful transaction
+  within 7 days of signup.
+entity: user
+grain: daily
+criticality: high
+source:
+  type: csv
+  path: data/users_daily.csv
+  timestamp_field: date
+calculation:
+  numerator: users_with_first_successful_transaction_7d
+  denominator: new_users
+  formula: numerator / denominator
+quality_checks:
+  - type: freshness
+    max_age_hours: 72
+  - type: min_rows
+    min_count: 3
+  - type: required_columns
+    columns:
+      - date
+      - new_users
+      - users_with_first_successful_transaction_7d
+  - type: denominator_not_zero
+  - type: null_rate
+    field: acquisition_channel
+    max_percent: 10
+  - type: accepted_range
+    min_value: 0.2
+    max_value: 0.6
+  - type: volume_change
+    max_percent: 50
+segments:
+  - acquisition_channel
+  - city
+target:
+  value: 0.32
+  direction: increase
+revisit_on: 2026-07-01

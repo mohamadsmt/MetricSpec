@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}MetricSpec{% endblock %}</title>
+    <style>{{ inline_css() }}</style>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">MetricSpec</div>
+        <div class="tagline">Local-first metrics-as-code</div>
+        <nav class="nav">
+          <a href="/">Overview</a>
+          <a href="/metrics">Metric catalog</a>
+          <a href="/history">History</a>
+          <a href="/brief">Executive brief</a>
+          <a href="/diff">Diff</a>
+          <a href="/new">New metric</a>
+          <form method="post" action="/check">
+            <button type="submit">Run checks</button>
+          </form>
+        </nav>
+      </aside>
+      <main class="main">
+        {% block body %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>

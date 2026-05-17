@@ -1,0 +1,4 @@
+date,new_merchants,retained_merchants_30d,total_merchants,active_merchants,settled_active_merchants,successful_active_merchants,login_or_transaction_merchants,merchant_type
+2026-05-15,94,71,5120,2450,2210,2340,2630,retail
+2026-05-16,101,76,5192,2512,2288,2415,2710,services
+2026-05-17,108,83,5268,2584,2360,2492,2801,marketplace

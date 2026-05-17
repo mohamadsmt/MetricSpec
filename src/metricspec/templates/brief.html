@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Metric health brief</title>
+    <style>{{ inline_css() }}</style>
+  </head>
+  <body>
+    <main class="main">
+      <header class="page-head">
+        <div>
+          <h1>Metric health brief</h1>
+          <div class="muted">Run {{ result.run_id }}</div>
+        </div>
+        <div class="actions">
+          <a class="button secondary" href="/brief/download">Download Markdown</a>
+          <span class="status healthy">Health {{ result.health_score }}/100</span>
+          <span class="status warning">Debt {{ result.debt_score.score }}/100</span>
+        </div>
+      </header>
+      <section class="panel">
+        <div class="panel-header"><h2>Recommended review</h2></div>
+        <div class="panel-body">
+          {% if recommended %}
+            <ul class="issue-list">
+              {% for metric in recommended %}
+                <li><strong class="content-text" dir="auto">{{ metric.name }}</strong> <code>{{ metric.metric_id }}</code> has {{ metric.issues|length }} issue(s).</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <div class="empty">No metrics need review.</div>
+          {% endif %}
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-header"><h2>Details</h2></div>
+        <div class="panel-body">
+          {% for metric in result.metrics %}
+            <h3 class="content-text" dir="auto">{{ metric.name }} <code>{{ metric.metric_id }}</code></h3>
+            <p class="content-text" dir="auto">{{ metric.description }}</p>
+            {% if metric.issues %}
+              <ul class="issue-list">
+                {% for issue in metric.issues %}
+                  <li><strong>{{ issue.severity.value }}</strong> <code>{{ issue.code }}</code>: {{ issue.message }}</li>
+                  {% if issue.remediation %}
+                    <li>{{ issue.remediation }}</li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p>No issues detected.</p>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

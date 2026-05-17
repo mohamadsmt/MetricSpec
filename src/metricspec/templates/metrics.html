@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "partials.html" import status_badge %}
+{% block title %}Metric catalog{% endblock %}
+{% block body %}
+  <header class="page-head">
+    <div>
+      <h1>Metric catalog</h1>
+      <div class="muted">{{ result.metrics|length }} metrics in {{ result.metrics_dir }}</div>
+    </div>
+    <div class="actions"><a class="button" href="/new">New metric</a></div>
+  </header>
+  <section class="panel">
+    <div class="panel-body">
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Owner</th><th>Entity</th><th>Status</th><th>Value</th></tr></thead>
+        <tbody>
+          {% for metric in result.metrics %}
+            <tr>
+              <td><code>{{ metric.metric_id }}</code></td>
+              <td>
+                <a href="/metrics/{{ metric.metric_id }}"><span class="content-text" dir="auto">{{ metric.name }}</span></a>
+                <div class="muted content-text" dir="auto">{{ metric.description }}</div>
+              </td>
+              <td><span class="content-text" dir="auto">{{ metric.owner or "Unowned" }}</span></td>
+              <td>{{ metric.entity }} / {{ metric.grain }}</td>
+              <td>{{ status_badge(metric.status) }}</td>
+              <td>{% if metric.value is not none %}{{ "%.4g"|format(metric.value) }}{% else %}-{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

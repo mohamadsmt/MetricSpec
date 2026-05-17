@@ -1,0 +1,4 @@
+date,gross_revenue,refunds,processing_fees,total_transactions,successful_transactions,failed_transactions,fraudulent_transactions
+2026-05-15,182000,4100,12740,42100,40520,1580,37
+2026-05-16,191500,3800,13405,43800,42310,1490,42
+2026-05-17,205200,5200,14364,46100,44590,1510,39

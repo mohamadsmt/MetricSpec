@@ -1,0 +1,10 @@
+version: 1
+metrics_dir: metrics
+state_dir: .metricspec
+source_env_policy: env_only
+outputs:
+  brief: dist/metricspec/brief.md
+  catalog: dist/metricspec
+ui:
+  host: 127.0.0.1
+  port: 8765
